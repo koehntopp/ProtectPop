@@ -112,9 +112,9 @@ is re-armed. Auto-close 0 = never.
 ## Release pipeline
 
 - `./release.sh <version> [--publish]`: builds with `VERSION`, signs with the Developer ID Application identity
-  (`--options runtime --timestamp`), zips with `ditto`, notarizes with `xcrun notarytool submit --wait --keychain-profile
-  ProtectPop`, staples, re-zips, runs `spctl --assess`, and with `--publish` creates the GitHub release `v<version>`
-  from `RELEASE_NOTES.md` via `gh`. One-time: `xcrun notarytool store-credentials ProtectPop --apple-id ... --team-id ...`.
+  (`--options runtime --timestamp`), zips with `ditto`, notarizes with `xcrun notarytool submit --wait` (App Store Connect API key from
+  `~/.appstoreconnect/config.json`, as in the thenagain project; fallback: keychain profile `ProtectPop`), staples, re-zips, runs `spctl --assess`, and with `--publish` creates the GitHub release `v<version>`
+  from `RELEASE_NOTES.md` via `gh`.
 - No entitlements file: not sandboxed (distributed outside the Mac App Store). The hardened runtime needs none of the
   exception entitlements (no JIT, no microphone, no library injection).
 - `README.md` screenshots live in `docs/`. The popup screenshot is blurred on purpose (it shows a real home camera);

@@ -1,12 +1,21 @@
 #!/bin/zsh
 # Signs with Developer ID, notarizes, staples and zips ProtectPop.app; with --publish also creates the GitHub release.
 #   ./release.sh 1.0 [--publish]
-# One-time setup (stores an app-specific password from appleid.apple.com in the login keychain):
-#   xcrun notarytool store-credentials ProtectPop --apple-id <apple id> --team-id <team id>
+# Notarization credentials, first match wins:
+#   1. App Store Connect API key from ~/.appstoreconnect/config.json {keyID, issuerID, keyPath} (shared with other projects)
+#   2. notarytool keychain profile (NOTARY_PROFILE, default ProtectPop), created once with:
+#      xcrun notarytool store-credentials ProtectPop --apple-id <apple id> --team-id <team id>
 set -e
 cd "${0:A:h}"
 VERSION=${1:?usage: release.sh <version> [--publish]}
-PROFILE=${NOTARY_PROFILE:-ProtectPop}
+CFG=~/.appstoreconnect/config.json
+if [ -f $CFG ]; then
+  AUTH=(--key "$(python3 -c "import json,os,sys;print(os.path.expanduser(json.load(open('$CFG'))['keyPath']))")" \
+        --key-id "$(python3 -c "import json;print(json.load(open('$CFG'))['keyID'])")" \
+        --issuer "$(python3 -c "import json;print(json.load(open('$CFG'))['issuerID'])")")
+else
+  AUTH=(--keychain-profile ${NOTARY_PROFILE:-ProtectPop})
+fi
 ID=${SIGN_ID:-$(security find-identity -v -p codesigning | grep "Developer ID Application" | awk 'NR==1{print $2}')}
 [ -n "$ID" ] || { echo "No Developer ID Application identity found"; exit 1 }
 
@@ -16,7 +25,7 @@ codesign --verify --strict --verbose=2 ProtectPop.app
 ZIP=ProtectPop-$VERSION.zip
 rm -f $ZIP
 ditto -c -k --keepParent ProtectPop.app $ZIP
-xcrun notarytool submit $ZIP --keychain-profile $PROFILE --wait
+xcrun notarytool submit $ZIP $AUTH --wait
 xcrun stapler staple ProtectPop.app
 rm -f $ZIP
 ditto -c -k --keepParent ProtectPop.app $ZIP   # re-zip with the stapled ticket

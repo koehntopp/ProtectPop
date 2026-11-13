@@ -45,11 +45,9 @@ Needs only the Xcode command line tools (Swift 5.9 or later).
 ./release.sh 1.0 --publish      # also create the GitHub release
 ```
 
-`release.sh` needs a Developer ID Application certificate and a notarytool profile:
-
-```bash
-xcrun notarytool store-credentials ProtectPop --apple-id <apple id> --team-id <team id>
-```
+`release.sh` needs a Developer ID Application certificate and notarization credentials: either an App Store Connect API
+key described in `~/.appstoreconnect/config.json` (`keyID`, `issuerID`, `keyPath`), or a notarytool keychain profile
+created with `xcrun notarytool store-credentials ProtectPop --apple-id <apple id> --team-id <team id>`.
 
 Technical details (protocol handling, video pipeline, settings, gotchas) are in [AGENTS.md](AGENTS.md).
 
