@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ProtectPop — See the moment it happens</title>
+<meta name="description" content="A macOS menu bar app that pops up a live UniFi Protect camera feed the moment a detection fires. Fast, private and MIT licensed.">
+<link rel="canonical" href="https://www.twigtechnology.net/protectpop/">
+<meta property="og:title" content="ProtectPop">
+<meta property="og:description" content="A live UniFi Protect camera feed, right when a detection fires.">
+<meta property="og:image" content="https://raw.githubusercontent.com/koehntopp/ProtectPop/main/docs/popup.png">
+<link rel="icon" href="/assets/logo.svg">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<nav class="top">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/assets/logo.svg" alt="">Twig Technology</a>
+    <div class="links">
+      <a class="wide" href="#features">Features</a>
+      <a href="#install">Install</a>
+      <a href="#source">Source</a>
+      <a href="/">All software</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <div class="wrap"><a class="back" href="/">← All software</a></div>
+
+  <header class="hero wrap">
+    <img class="icon" src="/assets/icon-protectpop.svg" alt="ProtectPop">
+    <h1>ProtectPop</h1>
+    <p class="tagline">See the moment it happens.</p>
+    <p class="lede">A small menu bar app that pops up a live camera feed the moment a UniFi Protect detection fires. You choose which events open a window for each camera — motion, person, vehicle, animal, package or ring.</p>
+    <a class="cta" href="https://github.com/koehntopp/ProtectPop/releases/latest">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M5 19h14"/></svg>
+      <span class="cta-text">Download for Mac<span class="ver">1.1</span></span>
+    </a>
+    <p class="fine">Free · signed and notarized by Apple · macOS 14 or later, Apple silicon</p>
+    <div class="screens">
+      <figure style="margin:0">
+        <img class="shot" src="https://raw.githubusercontent.com/koehntopp/ProtectPop/main/docs/popup.png" alt="Popup window with camera name and mute button over the video" loading="lazy">
+        <figcaption class="caption">The popup, with controls that fade in on hover</figcaption>
+      </figure>
+      <figure style="margin:0">
+        <img class="shot" src="https://raw.githubusercontent.com/koehntopp/ProtectPop/main/docs/settings.png" alt="Settings window with console address, API key and per-camera events" loading="lazy">
+        <figcaption class="caption">Settings: your console, key and events per camera</figcaption>
+      </figure>
+    </div>
+  </header>
+
+  <div class="wrap" id="features">
+    <section class="feature">
+      <div class="text">
+        <div class="eyebrow">The popup</div>
+        <h2>The window is already there.</h2>
+        <p>Video fills the window. The camera name, mute button and window buttons fade in when you hover, then get out of the way. Drag the window anywhere — ProtectPop remembers its position per camera and keeps it on screen.</p>
+        <p>Choose per camera which detections open a window. Nothing opens for the events you do not care about.</p>
+      </div>
+      <img class="win shot" src="https://raw.githubusercontent.com/koehntopp/ProtectPop/main/docs/popup.png" alt="The camera popup window" loading="lazy">
+    </section>
+
+    <section class="feature flip">
+      <div class="text">
+        <div class="eyebrow">Fast</div>
+        <h2>First frame in a few hundred milliseconds.</h2>
+        <p>A small built-in RTSP client feeds H.265 straight to VideoToolbox. No VLC, no ffmpeg, no extra processes. ProtectPop asks for the smallest available stream and decodes it in hardware.</p>
+        <p>If a camera has no low or medium quality RTSPS stream, ProtectPop asks the console to create one through the API — an extra stream on that camera, and nothing else.</p>
+      </div>
+      <img class="win shot" src="https://raw.githubusercontent.com/koehntopp/ProtectPop/main/docs/settings.png" alt="The settings window" loading="lazy">
+    </section>
+
+    <h2 class="section-title">And a few more things</h2>
+    <div class="grid">
+      <div class="tile"><div class="glyph">◉</div><h3>Six event types</h3><p>Motion, person, vehicle, animal, package and ring — ticked individually for every camera.</p></div>
+      <div class="tile"><div class="glyph">♫</div><h3>Audio, or just a sound</h3><p>Optional stream audio with a mute button in the window and the menu, plus an alert sound from the macOS system sounds.</p></div>
+      <div class="tile"><div class="glyph">✦</div><h3>Keeps up with changes</h3><p>The camera list updates when cameras are added, removed or renamed on the console.</p></div>
+      <div class="tile"><div class="glyph">◇</div><h3>Start at login</h3><p>A toggle in Settings. ProtectPop is there when you unlock your Mac.</p></div>
+      <div class="tile"><div class="glyph">▣</div><h3>Your key stays put</h3><p>The API key lives in the macOS Keychain. Nothing is sent anywhere except to your console. No telemetry.</p></div>
+      <div class="tile"><div class="glyph">◈</div><h3>Self-signed consoles</h3><p>The console certificate is accepted for the host you configure — and only that host.</p></div>
+    </div>
+
+    <section class="pro" id="install">
+      <div>
+        <div class="eyebrow">Install</div>
+        <h2 class="section-title">Three steps.</h2>
+        <ol>
+          <li>Download <strong>ProtectPop-1.1.zip</strong> from the latest release, unzip it and move the app to Applications. It is signed and notarized.</li>
+          <li>Create an API key in your console's Integrations settings (UniFi OS, Control Plane → Integrations).</li>
+          <li>Open ProtectPop, enter the console address and key, click Connect, then tick the events you want per camera.</li>
+        </ol>
+        <p class="price">macOS will ask once for local network access and for Keychain access to the stored key. Tested with Protect 7.3.70 on a UCG Fiber.</p>
+      </div>
+      <div>
+        <div class="badges tall" style="justify-content:center">
+          <a href="https://github.com/koehntopp/ProtectPop/releases/latest"><img src="https://img.shields.io/github/downloads/koehntopp/ProtectPop/total?style=flat&label=downloads&logo=apple&logoColor=white&labelColor=1b1b52&color=6ff2ff" alt="Downloads"></a>
+          <a href="https://github.com/koehntopp/ProtectPop/releases/latest"><img src="https://img.shields.io/github/v/release/koehntopp/ProtectPop?style=flat&label=latest&labelColor=1b1b52&color=ff9a7a" alt="Latest release"></a>
+        </div>
+        <p class="caption">Signed and notarized releases on GitHub</p>
+      </div>
+    </section>
+
+    <div class="github-strip" id="source">
+      <div class="gh-copy">
+        <div class="eyebrow">Source</div>
+        <h3>Small and readable.</h3>
+        <p>Swift 5.9 and the Xcode command line tools are all you need to build it. Protocol details and gotchas live in AGENTS.md in the repository.</p>
+      </div>
+      <span class="badges tall">
+        <a href="https://github.com/koehntopp/ProtectPop"><img src="https://img.shields.io/github/stars/koehntopp/ProtectPop?style=flat&label=stars&logo=github&logoColor=white&labelColor=1b1b52&color=ff9a7a" alt="GitHub stars"></a>
+        <a href="https://github.com/koehntopp/ProtectPop/releases/latest"><img src="https://img.shields.io/github/v/release/koehntopp/ProtectPop?style=flat&label=release&labelColor=1b1b52&color=6ff2ff" alt="Latest release"></a>
+        <a href="https://github.com/koehntopp/ProtectPop/blob/main/LICENSE"><img src="https://img.shields.io/github/license/koehntopp/ProtectPop?style=flat&label=license&labelColor=1b1b52&color=b9a7ff" alt="License"></a>
+        <a href="https://github.com/koehntopp/ProtectPop/issues"><img src="https://img.shields.io/github/issues/koehntopp/ProtectPop?style=flat&label=issues&labelColor=1b1b52&color=ffd07a" alt="Open issues"></a>
+      </span>
+    </div>
+
+    <p class="fine" style="text-align:center;max-width:760px;margin:-40px auto 72px">ProtectPop is an independent project and is not affiliated with or endorsed by Ubiquiti Inc. UniFi and UniFi Protect are trademarks of Ubiquiti Inc.</p>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Frank Köhntopp</span>
+    <span class="spacer"></span>
+    <a href="/">All software</a>
+    <a href="https://github.com/koehntopp/ProtectPop">GitHub</a>
+    <a href="mailto:info@twigtechnology.net">info@twigtechnology.net</a>
+  </div>
+</footer>
+</body>
+</html>
