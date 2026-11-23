@@ -18,7 +18,7 @@ A macOS menu bar app that pops up a live camera feed the moment a UniFi Protect 
 
 ## Install
 
-1. Download `ProtectPop-1.0.zip` from the [latest release](../../releases/latest), unzip it and move `ProtectPop.app`
+1. Download `ProtectPop-1.1.zip` from the [latest release](../../releases/latest), unzip it and move `ProtectPop.app`
    to `/Applications`. It is signed and notarized.
 2. Create an API key in your console's Integrations settings (UniFi OS, Control Plane > Integrations).
 3. Open ProtectPop. Settings opens on first launch: enter the console's IP address or name and the API key, click
@@ -41,8 +41,8 @@ Needs only the Xcode command line tools (Swift 5.9 or later).
 
 ```bash
 ./build.sh                      # builds ProtectPop.app, signed with a local development identity if available
-./release.sh 1.0                # Developer ID sign, notarize, staple, zip
-./release.sh 1.0 --publish      # also create the GitHub release
+./release.sh 1.1                # Developer ID sign, notarize, staple, zip
+./release.sh 1.1 --publish      # also create the GitHub release
 ```
 
 `release.sh` needs a Developer ID Application certificate and notarization credentials: either an App Store Connect API

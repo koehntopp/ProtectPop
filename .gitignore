@@ -4,3 +4,4 @@ ProtectPop-*.zip
 .DS_Store
 # user-supplied icon source (embedded PNG, licence unknown); Assets/menubar.png is the shipped derivative
 security-cameras.svg
+__pycache__/

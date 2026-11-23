@@ -1,5 +1,6 @@
-First release.
+ProtectPop 1.1 adds a proper app icon.
 
+- New app icon (shown in Finder and Get Info), generated from the same camera glyph used in the menu bar.
 - Menu bar app for UniFi Protect: a floating live-video popup appears when a configured detection fires
   (motion, person, vehicle, animal, package, ring), with an optional alert sound.
 - Native video: H.265 over RTSP-in-TLS decoded with VideoToolbox, no VLC or ffmpeg. First frame typically within
